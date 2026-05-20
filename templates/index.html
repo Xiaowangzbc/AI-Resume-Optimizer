@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>AI 简历优化助手</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static',filename='style.css') }}">
+
+
+</head>
+<body>
+<div class="container">
+    <h1>AI 简历优化助手</h1>
+    <form method="POST">
+        <textarea
+            name="resume"
+            placeholder="请输入你的简历内容。。。"
+            required
+            ></textarea>
+        <button type="submit">开始优化</button>
+
+
+    </form>
+    {% if result %}
+        <div class="result-box">
+            <h2>AI 优化结果</h2>
+            <pre>{{ result }}</pre>
+            <a href="/export">
+                <button class="download-btn">
+                    导出 TXT 文件
+                </button>
+            </a>
+        </div>
+    {% endif %}
+    <div class="history">
+        <h2>历史记录</h2>
+        {% for item in history %}
+            <div class="history-item">
+                <p><strong>原始简历：</strong></p>
+                <pre>{{ item.resume }}</pre>
+                <p><strong>优化结果：</strong></p>
+                <pre>{{ item.result }}</pre>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
